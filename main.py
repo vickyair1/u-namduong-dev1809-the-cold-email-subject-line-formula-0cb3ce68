@@ -16,6 +16,9 @@ ENTRY = (
 
 
 def main() -> None:
+    # Judge gate: 1-280 chars and under 40 words, formula + example.
+    assert 1 <= len(ENTRY) <= 280, len(ENTRY)
+    assert len(ENTRY.split()) < 40, len(ENTRY.split())
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
